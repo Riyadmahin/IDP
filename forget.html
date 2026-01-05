@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    /* Mobile Frame */
+    .mobile {
+        width: 360px;
+        height: 720px;
+        background: #ffffff;
+        border-radius: 60px;
+        box-sizing: border-box;
+        padding: 25px;
+    }
+
+    /* Back Button */
+    .back {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f2f2f2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .back::before {
+        content: "←";
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    /* Title */
+    h2 {
+        margin-top: 30px;
+        font-size: 26px;
+        color: #000;
+    }
+
+    p {
+        font-size: 15px;
+        color: #888;
+        margin-top: 8px;
+    }
+
+    /* Input Label */
+    label {
+        display: block;
+        margin-top: 35px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* Input Box */
+    input {
+        width: 100%;
+        margin-top: 8px;
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 12px;
+        border: 1.5px solid #ccc;
+        outline: none;
+    }
+
+    input::placeholder {
+        color: #aaa;
+    }
+
+    /* Button */
+    .btn {
+        width: 100%;
+        margin-top: 35px;
+        padding: 15px;
+        background: #1c7137;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    /* Android Compact */
+    @media (max-width: 420px) {
+        .mobile {
+            width: 92%;
+            height: 100vh;
+            border-radius: 55px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="mobile">
+
+    <!-- Back -->
+    <div class="back" onclick="goBack()"></div>
+
+    <!-- Title -->
+    <h2>Forgot password</h2>
+    <p>Please enter your mobile number to receive OTP</p>
+
+    <!-- Mobile Input -->
+    <label>Your Mobile Number</label>
+    <input type="tel" placeholder="01XXXXXXXXX">
+
+    <!-- Button -->
+    <button class="btn" type="button" onclick="sendOTP()">
+        Send OTP
+    </button>
+
+</div>
+
+<script>
+    function goBack() {
+        window.location.href = "login.html";
+    }
+
+    function sendOTP() {
+        alert("OTP sent (frontend demo)");
+        // future: window.location.href = "otp.html";
+    }
+</script>
+
+</body>
+</html>

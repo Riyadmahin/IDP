@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmers Dashboard</title>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 105vh;
+    font-family: Arial, sans-serif;
+}
+.mobile {
+    background: white;
+    width: 360px;
+    height: 720px;
+    border-radius: 60px;
+    padding-top: 60px;
+    box-sizing: border-box;
+    text-align: center;
+}
+.title {
+    background: #0a9c38;
+    width: 80%;
+    margin: auto;
+    padding: 22px 10px;
+    font-size: 26px;
+    font-weight: bold;
+    border-radius: 35px;
+    color: black;
+}
+.btn {
+    width: 70%;
+    margin: 30px auto;
+    background: #19883c;
+    padding: 12px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.btn.light {
+    background: #19883c;
+}
+.btn span {
+    font-size: 34px;
+}
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+@media (max-width: 420px) {
+    .mobile {
+        width: 92%;
+        height: 100vh;
+        border-radius: 55px;
+    }
+}
+.preview {
+    width: 140px;
+    height: 140px;
+    border-radius: 15px;
+    margin: 10px auto 0;
+    object-fit: cover;
+    display: none;
+    border: 2px solid #1c7137;
+}
+</style>
+</head>
+<body>
+
+<div class="mobile">
+
+    <div class="title">Farmers Dashboard</div>
+
+    <!-- Upload -->
+    <div class="btn" onclick="openGallery()">
+        <div style="text-align:left; line-height:18px;">
+            Upload picture <br> <br> ছবি দিন
+        </div>
+        <span class="material-icons">upload</span>
+    </div>
+
+    <!-- Image preview -->
+    <img id="previewImage" class="preview">
+
+    <!-- Check Disease -->
+    <div id="checkBtn" class="btn" onclick="checkDisease()" disabled>
+        <div>রোগ যাচাই করুন</div>
+        <span class="material-icons">health_and_safety</span>
+    </div>
+
+    <!-- History -->
+    <div class="btn light" onclick="goHistory()">
+        <div style="text-align:left; line-height:18px;">
+            History checking<br><br>পূর্বের রোগ যাচাই
+        </div>
+        <span class="material-icons">history</span>
+    </div>
+
+    <!-- Profile -->
+    <div class="btn light" onclick="goProfile()">
+        <div>Profile<br>নিজের তথ্য দেখুন</div>
+        <span class="material-icons">person</span>
+    </div>
+
+</div>
+
+<input type="file" id="imageUpload" accept="image/*" style="display:none">
+
+<script>
+function openGallery() {
+    document.getElementById("imageUpload").click();
+}
+
+document.getElementById("imageUpload").addEventListener("change", function () {
+    if (this.files && this.files[0]) {
+        const file = this.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            const img = document.getElementById("previewImage");
+            img.src = e.target.result;
+            img.style.display = "block";
+
+            // Enable Check Disease button after image uploaded
+            document.getElementById("checkBtn").disabled = false;
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
+
+function checkDisease() {
+    const img = document.getElementById("previewImage");
+    if (!img.src) {
+        alert("আগে ছবি দিন");
+        return;
+    }
+
+    // Future: send image to backend ML model
+    alert("ML model will check this leaf for diseases (demo).");
+}
+
+function goHistory() {
+    alert("History page (frontend ready)");
+}
+
+function goProfile() {
+    alert("Profile page (frontend ready)");
+}
+</script>
+
+</body>
+</html>

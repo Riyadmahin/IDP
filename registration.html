@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .container {
+        width: 92%;
+        max-width: 380px;
+        margin: 2px auto;
+        background: #ffffff;
+        border-radius: 45px;
+        padding: 50px 0 40px 0;
+        border: 1px solid #dcdcdc;
+    }
+
+    /* ----- TOP TITLE ----- */
+    h2 {
+        text-align: center;
+        background: #235c2d;
+        color: rgb(255, 255, 255);
+        width: 75%;
+        margin: 5px auto 20px auto;;
+        padding: 12px 0;
+        font-size: 28px;
+        border-radius: 30px;
+        font-weight: bold;
+    }
+
+    /* ----- FORM BOX ----- */
+    .box {
+        width: 90%;
+        margin: 8px auto;
+        background: #fefafa;
+        padding: 12px;
+        border: 1px solid #533d3d;
+        border-radius: 15px;
+    }
+
+    .box label {
+        font-weight: bold;
+        font-size: 5px;
+        display: block;
+    }
+
+    .box input {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-size: 20px;
+        margin-top: 4px;
+    }
+
+    ::placeholder {
+        color: #000503;
+        opacity: 1;
+    }
+
+    /* ----- SIGNUP BUTTON (LINK TYPE) ----- */
+    .signup-btn {
+        width: 75%;
+        margin: 15px auto 0 auto;
+        display: block;
+        background: #07310e;
+        color: white;
+        font-size: 34px;
+        font-weight: bold;
+        padding: 12px 0;
+        border-radius: 30px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+
+        /* prevent text selection */
+        user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+    }
+
+    /* FULL RESPONSIVE */
+    @media (max-width: 420px) {
+        .container {
+            width: 100%;
+        }
+        h2 {
+            font-size: 30px;
+        }
+        .signup-btn {
+            font-size: 32px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Registration</h2>
+
+    <div class="box">
+  
+        <input type="text" placeholder="Full Name: Kalam Kuddus">
+    </div>
+
+    <div class="box">
+       
+        <input type="text" placeholder="Username:Kuddus">
+    </div>
+
+    <div class="box">
+
+        <input type="email" placeholder="Email (Optional):Kuddus@gmail.com">
+    </div>
+
+    <div class="box">
+
+        <input type="text" placeholder="Phone Number:01XXXXXXXXX">
+    </div>
+
+    <div class="box">
+  
+        <input type="text" placeholder="Date of Birth:DD/MM/YYYY">
+    </div>
+
+    <div class="box">
+    
+        <input type="text" placeholder="Gender:Male / Female / Other">
+    </div>
+
+    <div class="box">
+        
+        <input type="password" placeholder="Password:******">
+    </div>
+
+    <div class="box">
+        
+        <input type="password" placeholder="Confirm Password:******">
+    </div>
+
+    <button class="signup-btn" type="button">Sign Up</button>
+
+
+</div>
+
+</body>
+</html>

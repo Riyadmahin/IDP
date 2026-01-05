@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detection Result</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#222;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+.mobile{
+    background:white;
+    width:360px;
+    height:720px;
+    border-radius:60px;
+    padding:25px;
+    box-sizing:border-box;
+}
+
+.title{
+    background:#1c7137;
+    color:black;
+    text-align:center;
+    padding:18px;
+    border-radius:30px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.preview-img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:20px 0;
+    border:2px solid #1c7137;
+}
+
+.result-box{
+    background:#e8f3ec;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.result-box h3{
+    margin:0 0 8px 0;
+    color:#1c7137;
+}
+
+.result-box p{
+    margin:5px 0;
+    font-size:15px;
+}
+
+.solution{
+    background:#f6f6f6;
+    border-radius:15px;
+    padding:15px;
+}
+
+.solution ul{
+    padding-left:18px;
+    margin:8px 0;
+}
+
+.btn{
+    width:80%;
+    margin:25px auto 0;
+    display:block;
+    background:#1c7137;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile">
+
+    <div class="title">Detection Result</div>
+
+    <!-- Uploaded Image -->
+    <img src="https://i.imgur.com/4AiXzf8.jpg" class="preview-img">
+
+    <!-- Result -->
+    <div class="result-box">
+        <h3>Disease Name</h3>
+        <p><b>Leaf Blight</b></p>
+
+        <h3>Confidence</h3>
+        <p>92%</p>
+    </div>
+
+    <!-- Solution -->
+    <div class="solution">
+        <h3>Recommended Solution</h3>
+        <ul>
+            <li>Apply Mancozeb fungicide</li>
+            <li>Avoid excessive watering</li>
+            <li>Remove infected leaves</li>
+        </ul>
+    </div>
+
+    <button class="btn" onclick="goBack()">Check Another Image</button>
+
+</div>
+
+<script>
+function goBack(){
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

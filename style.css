@@ -1,0 +1,162 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: rgb(255, 255, 255);
+}
+
+/* Whole Screen Rounded Frame */
+.main-container {
+    width: 95%;
+    max-width: 430px;
+    margin: auto;
+    height: 100vh;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+/* TOP LOGO CONTAINER (NO TRIANGLE) */
+.top-section {
+    width: 100%;
+    height: 210px;
+    position: relative;
+    background: rgb(241, 248, 241);
+}
+
+/* Circle Logo */
+.logo-circle {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 10px solid #5e7c57;
+    background: rgb(23, 48, 35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-circle img {
+    width: 80px;
+}
+
+/* CONTENT SECTION */
+.content-section {
+    width: 100%;
+}
+
+/* LOGIN Title */
+.login-title {
+    margin-top: 8px;
+    text-align: center;
+    color: #07310e;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.underline {
+    width: 180px;
+    height: 8px;
+    background: black;
+    margin: 2px auto 10px auto;
+}
+
+/* Form Container */
+.form-box {
+    width: 86%;
+    background: #2f5933;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 50px;
+    padding: 20px;
+    margin: auto;
+    margin-top: 10px;
+}
+
+/* Input Labels */
+.input-label {
+    font-size: 22px;
+    margin-left: 10px;
+    display: block;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+/* Input Row */
+.input-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid black;
+    margin-bottom: 25px;
+    padding: 6px 0;
+}
+
+.input-row input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    outline: none;
+    padding-left: 5px;
+}
+
+/* Icons */
+.icon {
+    width: 32px;
+    margin-right: 5px;
+}
+
+/* Forget Password */
+.forget-link {
+    display: block;
+    text-align: right;
+    font-size: 20px;
+    color: #e30808;
+    text-decoration: none;
+    margin: -10px 0 30px 0;
+    cursor: pointer;
+
+    user-select: none;
+}
+
+/* LOGIN Button */
+.action-btn {
+    width: 75%;
+    margin: 30px auto;
+    display: block;
+    background: #07310e;
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: bold;
+    padding: 16px 0;
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.action-btn:active {
+    transform: scale(0.97);
+}
+
+/* CREATE ACCOUNT LINK */
+.create-link {
+    display: block;
+    text-align: center;
+    margin-top: -10px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.create-link:hover {
+    text-decoration: underline;
+}

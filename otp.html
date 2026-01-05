@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .mobile {
+        width: 360px;
+        height: 720px;
+        background: #fff;
+        border-radius: 60px;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    /* Back button */
+    .back {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f2f2f2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .back::before {
+        content: "←";
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    h2 {
+        margin-top: 30px;
+        font-size: 26px;
+    }
+
+    p {
+        margin-top: 8px;
+        color: #888;
+        font-size: 15px;
+    }
+
+    /* OTP Boxes */
+    .otp-box {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 35px;
+    }
+
+    .otp-box input {
+        width: 48px;
+        height: 55px;
+        text-align: center;
+        font-size: 22px;
+        border-radius: 12px;
+        border: 1.5px solid #ccc;
+        outline: none;
+    }
+
+    .otp-box input:focus {
+        border-color: #1c7137;
+    }
+
+    /* Button */
+    .btn {
+        width: 100%;
+        margin-top: 40px;
+        padding: 15px;
+        background: #1c7137;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    .resend {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: #1c7137;
+        cursor: pointer;
+    }
+
+    @media (max-width: 420px) {
+        .mobile {
+            width: 92%;
+            height: 100vh;
+            border-radius: 55px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="mobile">
+
+    <div class="back" onclick="goBack()"></div>
+
+    <h2>OTP Verification</h2>
+    <p>Enter the 6-digit code sent to your mobile number</p>
+
+    <!-- OTP Inputs -->
+    <div class="otp-box">
+        <input type="text" maxlength="1" oninput="moveNext(this,0)">
+        <input type="text" maxlength="1" oninput="moveNext(this,1)">
+        <input type="text" maxlength="1" oninput="moveNext(this,2)">
+        <input type="text" maxlength="1" oninput="moveNext(this,3)">
+        <input type="text" maxlength="1" oninput="moveNext(this,4)">
+        <input type="text" maxlength="1" oninput="moveNext(this,5)">
+    </div>
+
+    <button class="btn" onclick="verifyOTP()">Verify OTP</button>
+
+    <div class="resend" onclick="resendOTP()">Resend OTP</div>
+
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.otp-box input');
+
+    function moveNext(el, index) {
+        if (el.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+    }
+
+    function goBack() {
+        window.location.href = "forgot-password.html";
+    }
+
+    function verifyOTP() {
+        let otp = "";
+        inputs.forEach(input => otp += input.value);
+
+        if (otp.length < 6) {
+            alert("Please enter complete OTP");
+            return;
+        }
+
+        alert("OTP Verified (Demo)");
+        // future: window.location.href = "reset-password.html";
+    }
+
+    function resendOTP() {
+        alert("OTP Resent (Demo)");
+    }
+</script>
+
+</body>
+</html>
